@@ -1,16 +1,572 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="googlebot-news" content="noindex, nofollow">
+<meta name="bingbot" content="noindex, nofollow">
+<meta name="robots" content="noai, noimageai">
 <title>Quy trình onpage Joblisting CareerViet</title>
-<meta http-equiv="refresh" content="0; url=CRV_onpage-joblisting-quy-trinh.html">
-<link rel="canonical" href="CRV_onpage-joblisting-quy-trinh.html">
-<script>location.replace('CRV_onpage-joblisting-quy-trinh.html' + location.hash);</script>
-<style>body{font-family:system-ui,sans-serif;margin:3rem auto;max-width:36rem;padding:0 1rem;color:#262626}a{color:#1155cc}</style>
+<style>
+:root{--ink:#1b2333;--mut:#5b6577;--line:#d9dee7;--bg:#fff;--soft:#f5f7fa;--blue:#1f5fd6;--green:#0b7a4b;--red:#c8102e;--amber:#b45309;
+--p1:#1d4ed8;--p2:#15803d;--p3:#7c3aed;--p4:#c2410c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#e6e9ef;--mut:#a3acbb;--line:#323a48;--bg:#14181f;--soft:#1b2029;--blue:#7aa6f7;--green:#4cc196;--red:#f0687c;--amber:#f59e0b}}
+:root[data-theme="dark"]{--ink:#e6e9ef;--mut:#a3acbb;--line:#323a48;--bg:#14181f;--soft:#1b2029;--blue:#7aa6f7;--green:#4cc196;--red:#f0687c;--amber:#f59e0b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:1360px;margin:0 auto;padding:24px 16px 64px}
+nav.side{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;border-right:1px solid var(--line);padding-right:10px}
+nav.side .t{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:2px 8px 6px}
+nav.side a{display:block;padding:5px 8px;border-radius:5px;color:var(--ink);text-decoration:none;font-size:14px}
+nav.side a:hover{background:var(--soft)}
+nav.side a.on{background:var(--soft);color:var(--blue);font-weight:600}
+nav.side a.sub{padding-left:22px;font-size:13px;color:var(--mut)}
+nav.side a.sub.on{color:var(--blue)}
+main{min-width:0}
+h1{font-size:24px;margin:0 0 2px}
+h2{font-size:19px;margin:30px 0 8px;padding-top:10px;border-top:2px solid var(--line);scroll-margin-top:12px}
+h3{font-size:15.5px;margin:14px 0 4px;scroll-margin-top:12px}
+p{margin:4px 0 10px}
+.mut{color:var(--mut);font-size:14px}
+code{font:12.5px ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:600px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+ol,ul{margin:4px 0 10px;padding-left:22px}
+li{margin:3px 0}
+.note{background:var(--soft);border-left:4px solid var(--blue);padding:8px 12px;font-size:14px;margin:8px 0}
+.warn{background:var(--soft);border-left:4px solid var(--amber);padding:8px 12px;font-size:14px;margin:8px 0}
+.chip{display:inline-block;color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.lg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.mm{overflow-x:auto;border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0}
+.mm svg{display:block;width:100%;min-width:900px;height:auto}
+.mm text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.no{color:var(--red)}
+.ok{color:var(--green);font-weight:600}
+a{color:var(--blue)}
+a.u{color:var(--blue);font-size:12.5px;word-break:break-all}
+.src a{color:var(--blue);font-weight:600}
+.src{border:1px solid var(--blue);border-radius:8px;padding:10px 14px;margin:8px 0;font-size:14px}
+details{border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;color:var(--blue)}
+
+/* Lệnh bắt đầu */
+.cmd{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}
+.cmd .k{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.cmd code{font-size:13.5px}
+/* Kết quả */
+.outs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.out{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.out b{display:block;margin-bottom:2px}
+.out .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--blue);font-size:12px;font-weight:700;margin-bottom:4px}
+/* Con số */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.num{background:var(--soft);border-radius:10px;padding:10px 12px}
+.num .v{font-size:20px;font-weight:700;color:var(--blue);line-height:1.2}
+.num .l{font-size:13px;color:var(--mut)}
+/* Thẻ bước */
+.step{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:12px 14px;margin:12px 0;scroll-margin-top:12px}
+.step .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.step .no-b{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;flex:none}
+.step .ti{font-size:16px;font-weight:700}
+.step .ph{font-size:12px;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.04em}
+.step .bd{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+.step .lab{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:6px 0 2px}
+.io{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:14px;margin-bottom:8px}
+.io .lab{margin-top:0}
+.io.stop{border-left:3px solid var(--amber)}
+.io.pass{border-left:3px solid var(--green)}
+.mini{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 8px;font-size:13px}
+.mini span.b{border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--bg)}
+.mini span.a{color:var(--mut)}
+/* Bố cục bài */
+.art{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:10px 0}
+.blk{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;align-items:start}
+.blk .nm{font-weight:700;font-size:14px}
+.blk .nm small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+.blk ul{margin:0;font-size:14px}
+.blk .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+/* Checklist */
+.ck{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.bar{flex:1;min-width:160px;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+button.btn{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer}
+button.btn:hover{background:var(--soft)}
+td.cb{width:34px;text-align:center}
+td.cb input{width:16px;height:16px;cursor:pointer}
+tr.done td{color:var(--mut)}
+tr.done td:nth-child(3){text-decoration:line-through}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:12px}.cmd{grid-template-columns:minmax(0,1fr)}.cmd code{word-break:break-word}nav.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:0 0 8px;display:flex;flex-wrap:wrap;gap:2px}nav.side .t{width:100%}nav.side a{padding:3px 8px;font-size:13px}nav.side a.sub{display:none}
+.outs,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.step .bd{grid-template-columns:1fr}.blk{grid-template-columns:1fr;gap:4px}}
+</style>
 </head>
 <body>
-<p>Đang mở <a href="CRV_onpage-joblisting-quy-trinh.html">Quy trình onpage Joblisting CareerViet</a>…</p>
+<div class="layout">
+<nav class="side" aria-label="Mục lục"><div class="t">Mục lục</div>
+<a href="#tq">1. Tổng quan</a>
+<a href="#sd">2. Sơ đồ 8 bước</a>
+<a href="#cb">3. Chi tiết từng bước</a>
+<a class="sub" href="#b1">B1. Lấy bài &amp; tài liệu</a>
+<a class="sub" href="#b2">B2. Chọn URL qua cổng</a>
+<a class="sub" href="#b3">B3. Lập kế hoạch gắn link</a>
+<a class="sub" href="#b4">B4. Chạy thử, ghi Doc &amp; kiểm</a>
+<a class="sub" href="#b5">B5. Box Xem thêm</a>
+<a class="sub" href="#b6">B6. HTML final + widget</a>
+<a class="sub" href="#b7">B7. Tick Sheet + tab báo cáo</a>
+<a class="sub" href="#b8">B8. Báo cáo &amp; soát</a>
+<a href="#vt">4. Gắn link ở đâu trong bài</a>
+<a href="#qd">5. Quyết định đã chốt</a>
+<a href="#ck">6. Checklist lỗi trước khi ghi Doc</a>
+<a href="#tl">7. Tài liệu nguồn &amp; cột tick</a>
+<a href="#kt">8. Chi tiết kỹ thuật</a>
+</nav>
+<main>
+<h1>Quy trình onpage Joblisting CareerViet</h1>
+<p class="mut">Từ Doc hoàn chỉnh → internal link theme + trust → HTML final + widget công ty · áp dụng bài Joblisting từ <b>T12/2026</b> · theo <a href="https://huyphan-gtvseo.github.io/Careerviet/internal-link/CRV_internal-link-theme-auto.html" target="_blank" rel="noopener">Rule internal link theme v19</a> · cập nhật 22/12/2026</p>
+
+<!-- 1. TỔNG QUAN -->
+<h2 id="tq">1. Tổng quan</h2>
+<p>Mỗi bài Joblisting đã viết xong trên Google Doc đi qua 8 bước: lấy bài, chọn URL đạt cổng, gắn link theme và trust vào Doc, kiểm lại, chuyển sang HTML kèm widget công ty, tick Sheet và báo cáo. SEO gõ lệnh, AI làm từ bước 1 đến bước 7, SEO/Lead đọc báo cáo ở bước 8 và quyết các trường hợp đặc biệt.</p>
+
+<div class="cmd">
+<span class="k">Bắt đầu</span><span><code>/onpage-joblisting việc làm đồng nai</code></span>
+<span class="k">Nhiều bài</span><span><code>/onpage-joblisting việc làm đồng nai, vnvc tuyển dụng</code></span>
+<span class="k">Theo dòng</span><span><code>/onpage-joblisting 483 488</code> hoặc <code>/onpage-joblisting 600-604</code></span>
+</div>
+<p class="mut">Từ khóa lấy theo cột E, số dòng theo tab <i>TRIỂN KHAI CONTENT JOB LISTING</i>. Mỗi đợt tối đa <b>5 bài</b>; nhiều hơn thì làm 5 bài, báo cáo, rồi làm tiếp.</p>
+
+<h3>Mỗi bài xong có 4 kết quả</h3>
+<div class="outs">
+<div class="out"><span class="n">1</span><b>Doc đã gắn link</b>Link cũ gỡ hết, link theme + trust gắn lại theo Rule v19.</div>
+<div class="out"><span class="n">2</span><b>Tab "HTML final"</b>Mã HTML theo Source mẫu, có widget bảng + slider công ty.</div>
+<div class="out"><span class="n">3</span><b>Tab "Báo cáo internal link"</b>3 bảng: đối chiếu mindmap, trust, thay đổi &amp; điểm cần quyết.</div>
+<div class="out"><span class="n">4</span><b>Tick Sheet</b>Cột X, Y, AB (+ AA nếu có widget). Không tick Z.</div>
+</div>
+
+<h3>Con số cần nhớ</h3>
+<div class="nums">
+<div class="num"><div class="v">≥ 20 job</div><div class="l">URL nghề / ngành / công ty / work mode (10–19 job chỉ dùng khi volume bộ KW ≥ 1.000)</div></div>
+<div class="num"><div class="v">≥ 10 job</div><div class="l">URL khu vực (tỉnh, quận). Hub và trang hồ sơ NTD không xét số job</div></div>
+<div class="num"><div class="v">1 URL / trang</div><div class="l">Mỗi URL chỉ gắn 1 lần trong bài, kể cả trust trùng theme</div></div>
+<div class="num"><div class="v">≤ 2 link / câu</div><div class="l">Trừ câu liệt kê tỉnh / quận ở mục Khu vực</div></div>
+<div class="num"><div class="v">≤ 3–4 link / H2</div><div class="l">Trừ mục Khu vực</div></div>
+<div class="num"><div class="v">≤ 4 link / box</div><div class="l">Box Xem thêm, câu dẫn 3–8 chữ</div></div>
+<div class="num"><div class="v">8–15 chữ</div><div class="l">Độ dài mỗi câu thêm vào bài</div></div>
+<div class="num"><div class="v">5 bài / đợt</div><div class="l">Tối đa mỗi lần chạy lệnh</div></div>
+</div>
+
+<!-- 2. SƠ ĐỒ -->
+<h2 id="sd">2. Sơ đồ 8 bước</h2>
+<div class="lg"><span class="chip" style="background:var(--p1)">Chuẩn bị</span><span class="chip" style="background:var(--p2)">Gắn link vào Doc</span><span class="chip" style="background:var(--p3)">Xuất HTML</span><span class="chip" style="background:var(--p4)">Chốt &amp; báo cáo</span></div>
+<p class="mut">Mũi tên cam = vòng sửa: chưa đạt thì quay lại, không đi tiếp. Dòng chữ dưới mỗi bước là đầu ra của bước đó. Bấm vào ô để xem chi tiết.</p>
+<div class="mm"><svg viewBox="0 0 1100 300" role="img" aria-label="Sơ đồ 8 bước onpage Joblisting">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--mut)"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+</defs>
+<!-- giai đoạn -->
+<rect x="14" y="10" width="256" height="26" rx="6" fill="#1d4ed8" fill-opacity=".12" stroke="#1d4ed8"/><text x="142" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">CHUẨN BỊ</text>
+<rect x="286" y="10" width="392" height="26" rx="6" fill="#15803d" fill-opacity=".12" stroke="#15803d"/><text x="482" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">GẮN LINK VÀO DOC</text>
+<rect x="694" y="10" width="120" height="26" rx="6" fill="#7c3aed" fill-opacity=".12" stroke="#7c3aed"/><text x="754" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed">XUẤT HTML</text>
+<rect x="830" y="10" width="256" height="26" rx="6" fill="#c2410c" fill-opacity=".12" stroke="#c2410c"/><text x="958" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">CHỐT &amp; BÁO CÁO</text>
+<!-- mũi tên nối -->
+<g stroke="var(--mut)" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+<path d="M134,98 H148"/><path d="M270,98 H284"/><path d="M406,98 H420"/><path d="M542,98 H556"/><path d="M678,98 H692"/><path d="M814,98 H828"/><path d="M950,98 H964"/>
+</g>
+<!-- ô bước -->
+<a href="#b1"><rect x="14" y="50" width="120" height="96" rx="10" fill="#1d4ed8"/><circle cx="74" cy="72" r="13" fill="#fff"/><text x="74" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">1</text><text x="74" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Lấy bài</text><text x="74" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">&amp; tài liệu</text><text x="74" y="138" text-anchor="middle" font-size="11" fill="#fff" opacity=".85">AI</text></a>
+<a href="#b2"><rect x="150" y="50" width="120" height="96" rx="10" fill="#1d4ed8"/><circle cx="210" cy="72" r="13" fill="#fff"/><text x="210" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">2</text><text x="210" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Chọn URL</text><text x="210" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">qua cổng</text><text x="210" y="138" text-anchor="middle" font-size="11" fill="#fff" opacity=".85">AI</text></a>
+<a href="#b3"><rect x="286" y="50" width="120" height="96" rx="10" fill="#15803d"/><circle cx="346" cy="72" r="13" fill="#fff"/><text x="346" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">3</text><text x="346" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Lập kế hoạch</text><text x="346" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">gắn link</text><text x="346" y="138" text-anchor="middle" font-size="11" fill="#fff" opacity=".85">AI</text></a>
+<a href="#b4"><rect x="422" y="50" width="120" height="96" rx="10" fill="#15803d"/><circle cx="482" cy="72" r="13" fill="#fff"/><text x="482" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">4</text><text x="482" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Chạy thử,</text><text x="482" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">ghi Doc &amp; kiểm</text><text x="482" y="138" text-anchor="middle" font-size="11" fill="#fff" opacity=".85">AI · cổng kiểm</text></a>
+<a href="#b5"><rect x="558" y="50" width="120" height="96" rx="10" fill="#15803d"/><circle cx="618" cy="72" r="13" fill="#fff"/><text x="618" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">5</text><text x="618" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Box</text><text x="618" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Xem thêm</text><text x="618" y="138" text-anchor="middle" font-size="11" fill="#fff" opacity=".85">AI</text></a>
+<a href="#b6"><rect x="694" y="50" width="120" height="96" rx="10" fill="#7c3aed"/><circle cx="754" cy="72" r="13" fill="#fff"/><text x="754" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">6</text><text x="754" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">HTML final</text><text x="754" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">+ widget</text><text x="754" y="138" text-anchor="middle" font-size="11" fill="#fff" opacity=".85">AI · cổng kiểm</text></a>
+<a href="#b7"><rect x="830" y="50" width="120" height="96" rx="10" fill="#c2410c"/><circle cx="890" cy="72" r="13" fill="#fff"/><text x="890" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">7</text><text x="890" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Tick Sheet</text><text x="890" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">+ tab báo cáo</text><text x="890" y="138" text-anchor="middle" font-size="11" fill="#fff" opacity=".85">AI</text></a>
+<a href="#b8"><rect x="966" y="50" width="120" height="96" rx="10" fill="#c2410c"/><circle cx="1026" cy="72" r="13" fill="#fff"/><text x="1026" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">8</text><text x="1026" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Báo cáo</text><text x="1026" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">&amp; soát</text><text x="1026" y="138" text-anchor="middle" font-size="11" fill="#fff" opacity=".85">AI → SEO / Lead</text></a>
+<!-- vòng sửa -->
+<path d="M452,146 V176 H376 V150" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ar2)"/>
+<text x="414" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">còn lỗi → sửa kế hoạch nhỏ</text>
+<path d="M734,146 V206 H512 V150" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ar2)"/>
+<text x="623" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">còn cảnh báo → sửa Doc, kiểm lại</text>
+<!-- đầu ra -->
+<g font-size="11.5" fill="var(--mut)" text-anchor="middle">
+<text x="74" y="250">Bản gốc Doc · Rule</text><text x="74" y="265">bộ KW · trust</text>
+<text x="210" y="250">URL đạt cổng</text><text x="210" y="265">(200 · canonical · job)</text>
+<text x="346" y="250">Kế hoạch từng link</text><text x="346" y="265">chỗ · anchor · URL</text>
+<text x="482" y="250">Doc đã gắn link</text><text x="482" y="265">0 lỗi anchor</text>
+<text x="618" y="250">Box Xem thêm</text><text x="618" y="265">trong Doc</text>
+<text x="754" y="250">Tab "HTML final"</text><text x="754" y="265">khớp 100%</text>
+<text x="890" y="250">X · Y · AA · AB</text><text x="890" y="265">tab Báo cáo</text>
+<text x="1026" y="250">Báo cáo từng bài</text><text x="1026" y="265">SEO quyết ca đặc biệt</text>
+</g>
+<text x="14" y="292" font-size="11" fill="var(--mut)">Ra: đầu ra của từng bước</text>
+</svg></div>
+
+<!-- 3. CHI TIẾT -->
+<h2 id="cb">3. Chi tiết từng bước</h2>
+<p class="mut">Mỗi thẻ gồm: <b>Làm gì</b> (bên trái), <b>Đầu vào / Đầu ra</b>, <b>Đạt khi</b> (viền xanh) và <b>Dừng / bỏ qua khi</b> (viền cam).</p>
+
+<div class="step" id="b1" style="--c:var(--p1)">
+<div class="hd"><span class="no-b">1</span><span class="ti">Lấy bài &amp; tài liệu</span><span class="ph">Chuẩn bị</span><span class="chip" style="background:#0d9488">AI</span></div>
+<div class="bd">
+<div><div class="lab">Làm gì</div><ol>
+<li>Tải <b>Rule internal link theme</b> mới nhất. Phiên bản khác <b>v19</b> → báo SEO điểm thay đổi trước khi làm.</li>
+<li>Tải <b>bộ KW</b> (<i>0. Bộ KW Joblisting - Tổng</i>) và tab <b>trust</b>; làm mới nếu bản đang có cũ hơn 1 ngày.</li>
+<li>Tìm bài trong tab <i>TRIỂN KHAI CONTENT JOB LISTING</i> theo từ khóa (cột E) hoặc số dòng: lấy link Doc (cột N) và loại bài (cột D).</li>
+<li>Tải Doc, <b>lưu bản gốc</b> trước khi sửa (dùng để khôi phục khi cần).</li>
+<li>Lọc các dòng trust của bài: <b>From = URL bài</b> và cột K = <b>"Đã gắn"</b>.</li>
+</ol></div>
+<div>
+<div class="io"><div class="lab">Đầu vào</div>Lệnh <code>/onpage-joblisting &lt;từ khóa&gt;</code></div>
+<div class="io"><div class="lab">Đầu ra</div>Bản gốc Doc, nội dung Doc đánh số đoạn/bảng, danh sách trust của bài</div>
+<div class="io stop"><div class="lab">Dừng / bỏ qua khi</div>Bài không tìm thấy hoặc thiếu link Doc → bỏ, ghi báo cáo. Bài trước T12/2026 → hỏi SEO.</div>
+</div></div></div>
+
+<div class="step" id="b2" style="--c:var(--p1)">
+<div class="hd"><span class="no-b">2</span><span class="ti">Xác định intent &amp; chọn URL qua cổng</span><span class="ph">Chuẩn bị</span><span class="chip" style="background:#0d9488">AI</span></div>
+<div class="bd">
+<div><div class="lab">Làm gì</div><ol>
+<li>Xác định intent theo cột D → tìm nhánh tương ứng trong <a href="https://huyphan-gtvseo.github.io/Careerviet/internal-link/CRV_internal-link-theme-auto.html#mm" target="_blank" rel="noopener">mindmap Rule v19</a> (Hub, Location tỉnh, Industry, Job × Title, Title × Location, Quận, Company, Work mode) → biết cần bao nhiêu link mỗi nhóm.</li>
+<li>Lập danh sách URL ứng viên, tra URL khóa trong bộ KW.</li>
+<li>Kiểm <b>cổng</b> từng URL, chỉ giữ URL đạt:</li>
+</ol>
+<div class="tw"><table style="min-width:420px"><thead><tr><th>Loại URL</th><th>Số job tối thiểu</th></tr></thead><tbody>
+<tr><td>Khu vực (tỉnh, quận)</td><td><b>≥ 10</b></td></tr>
+<tr><td>Nghề, ngành, công ty, work mode</td><td><b>≥ 20</b> (10–19 được dùng khi volume bộ KW ≥ 1.000)</td></tr>
+<tr><td>Hub, trang hồ sơ nhà tuyển dụng</td><td>Không xét số job</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<div class="io"><div class="lab">Đầu vào</div>Bài + loại bài (cột D), Rule v19, bộ KW</div>
+<div class="io"><div class="lab">Đầu ra</div>Danh sách URL đạt cổng theo từng nhóm intent</div>
+<div class="io pass"><div class="lab">Đạt khi</div>URL trả <b>200</b>, tự canonical, cho index, đủ số job</div>
+</div></div></div>
+
+<div class="step" id="b3" style="--c:var(--p2)">
+<div class="hd"><span class="no-b">3</span><span class="ti">Lập kế hoạch gắn link</span><span class="ph">Gắn link vào Doc</span><span class="chip" style="background:#0d9488">AI</span></div>
+<div class="bd">
+<div><div class="lab">Thứ tự trong kế hoạch</div>
+<div class="mini"><span class="b">① Gỡ hết link cũ</span><span class="a">→</span><span class="b">② Bảng vị trí</span><span class="a">→</span><span class="b">③ Bảng công ty</span><span class="a">→</span><span class="b">④ Đoạn văn</span><span class="a">→</span><span class="b">⑤ Trust</span><span class="a">→</span><span class="b">⑥ H3 slider</span></div>
+<ol>
+<li><b>Gỡ hết link cũ</b>, giữ 2 nút footer. Làm lại từ đầu kể cả bài đã tick X.</li>
+<li><b>Bảng vị trí:</b> cột Vị trí → trang <code>-k</code>; ô thuộc <b>15 cặp chủ lực</b> → <code>c{N}</code> (vd Kỹ sư xây dựng → <code>xay-dung-c8</code>), ô Nhóm ngành của cặp đó để trơn. Hai ô cùng 1 cặp → chỉ gắn ô có volume bộ KW cao hơn. Cột Nhóm ngành → <code>c{N}</code>. Anchor = nguyên chữ trong ô.</li>
+<li><b>Bảng công ty:</b> cột 1 → trang nhà tuyển dụng; cột 2 không gắn; cột 3 (vị trí) gắn link. Xem <a href="#qd-cty">mục 5</a>.</li>
+<li><b>Đoạn văn:</b> số link theo mindmap; anchor có "việc làm"/"tuyển dụng"; ≤ 2 link/câu, ≤ 3–4 link/H2 (trừ mục Khu vực); không link trong heading; ngành/công ty đã có trong bảng thì không gắn lại ở đoạn văn; xóa anchor khu vực &lt; 10 job còn sót.</li>
+<li><b>Trust:</b> gắn đủ các dòng "Đã gắn", đúng anchor + URL; chưa có chữ thì sửa nhẹ câu có sẵn hoặc thêm 1 đoạn ngắn ở H2 hợp ngữ cảnh.</li>
+<li>Bài có bảng công ty mà thiếu H3 <i>"Công ty đang tuyển nhiều nhất tại &lt;tỉnh&gt; {updated_month}"</i> → thêm H3 + đoạn dẫn sau đoạn cuối mục công ty.</li>
+</ol></div>
+<div>
+<div class="io"><div class="lab">Đầu vào</div>Doc, URL đạt cổng, danh sách trust</div>
+<div class="io"><div class="lab">Đầu ra</div>Kế hoạch: mỗi link 1 dòng gồm chỗ gắn, anchor, URL, loại (theme / trust / bảng / công ty)</div>
+<div class="io stop"><div class="lab">Dừng / hỏi SEO khi</div>Anchor trùng bộ KW nhưng URL lệch nghĩa ngữ cảnh (vd "Nhân viên thiết kế" nhóm Xây dựng → trang thiết kế đồ họa): <b>không gắn</b>, báo SEO trước.</div>
+</div></div></div>
+
+<div class="step" id="b4" style="--c:var(--p2)">
+<div class="hd"><span class="no-b">4</span><span class="ti">Chạy thử → ghi Doc → kiểm</span><span class="ph">Gắn link vào Doc · cổng kiểm</span><span class="chip" style="background:#0d9488">AI</span></div>
+<div class="bd">
+<div><div class="lab">Luồng</div>
+<div class="mini"><span class="b">Chạy thử (chưa ghi)</span><span class="a">→</span><span class="b">Soát theo <a href="#ck">checklist 17 lỗi</a></span><span class="a">→</span><span class="b">Ghi Doc</span><span class="a">→</span><span class="b">Kiểm URL trong Doc</span><span class="a">→</span><span class="b">Đối chiếu anchor</span><span class="a">→</span><span class="b">Đếm link &amp; mật độ</span></div>
+<ol>
+<li>Chạy thử kế hoạch để xem trước từng thay đổi, chưa ghi gì vào Doc.</li>
+<li>Tự soát lại kế hoạch theo <a href="#ck">checklist lỗi đã bị nhắc</a>.</li>
+<li>Ghi vào Doc trong 1 lần (có khóa phiên bản, Doc bị người khác sửa giữa chừng thì dừng).</li>
+<li>Kiểm lại toàn bộ URL đang có trong Doc qua cổng.</li>
+<li>Đối chiếu từng anchor với bộ KW và tab trust: anchor trùng keyword mà sai URL, trust lệch anchor, trust chưa gắn.</li>
+<li>Đếm link theo nhóm, mật độ theo H2/câu, URL lặp, tự trỏ, dưới cổng.</li>
+</ol></div>
+<div>
+<div class="io"><div class="lab">Đầu ra</div>Doc đã gắn link + bản đếm link</div>
+<div class="io pass"><div class="lab">Đạt khi</div><b>0 lỗi anchor</b>, không còn <b>trust chưa gắn</b>, không URL lặp / tự trỏ, mật độ đúng Rule</div>
+<div class="io stop"><div class="lab">Chưa đạt</div>Sửa bằng kế hoạch nhỏ rồi chạy lại vòng này. Chưa đạt thì không sang bước HTML.</div>
+</div></div></div>
+
+<div class="step" id="b5" style="--c:var(--p2)">
+<div class="hd"><span class="no-b">5</span><span class="ti">Box Xem thêm</span><span class="ph">Gắn link vào Doc</span><span class="chip" style="background:#0d9488">AI</span></div>
+<div class="bd">
+<div><div class="lab">Làm gì</div><ol>
+<li>Khối <i>"Việc làm liên quan…"</i> cũ → thay bằng box <b>Xem thêm</b> viết ngay trong Doc.</li>
+<li>Link không rải được vào câu có ngữ cảnh → đưa vào 1 box ở <b>cuối mục</b> hoặc <b>cuối bài</b>. Không đặt box giữa mục, không xếp nhiều box liền nhau.</li>
+<li>Viết box đúng khuôn:</li>
+</ol>
+<div class="tw"><table style="min-width:480px"><thead><tr><th>Phần</th><th>Quy định</th></tr></thead><tbody>
+<tr><td>Câu dẫn</td><td>3–8 chữ, hợp ngữ cảnh, <b>không nhắc lại anchor</b> của box</td></tr>
+<tr><td>Mỗi dòng</td><td>1 câu có nghĩa 8–15 chữ, chứa đúng 1 anchor; không để anchor đứng trơn, không mở đầu câu bằng anchor</td></tr>
+<tr><td>Số link</td><td>≤ 4 link / box, đạt cổng, không trùng URL đã có trong bài</td></tr>
+<tr><td>Số liệu</td><td>Đúng thực tế, không bịa</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<div class="io"><div class="lab">Đầu ra</div>Đoạn <b>"Xem thêm: &lt;câu dẫn&gt;"</b> + danh sách gạch đầu dòng trong Doc</div>
+<div class="io pass"><div class="lab">Ví dụ đúng</div><b>Xem thêm:</b> cơ hội ở các tỉnh lân cận<br>• Thị trường <u>việc làm Bình Dương</u> tuyển nhiều kỹ thuật viên.</div>
+<div class="io stop"><div class="lab">Ví dụ sai</div><b>Xem thêm:</b> việc làm Bình Dương, việc làm Tây Ninh<br>• <u>việc làm Bình Dương</u></div>
+</div></div></div>
+
+<div class="step" id="b6" style="--c:var(--p3)">
+<div class="hd"><span class="no-b">6</span><span class="ti">HTML final + widget công ty</span><span class="ph">Xuất HTML · cổng kiểm</span><span class="chip" style="background:#0d9488">AI</span></div>
+<div class="bd">
+<div><div class="lab">Làm gì</div><ol>
+<li>Bài có bảng công ty → tra mã nhà tuyển dụng, tên, logo cho từng công ty.</li>
+<li>Chuyển Doc → HTML theo <a href="https://docs.google.com/document/d/1MNIyuCelLevegWBnlPLoZMFRmlU_yMbe6vurTDloNrs/edit?usp=sharing" target="_blank" rel="noopener">Source mẫu</a>:
+<ul>
+<li>Bắt đầu từ <b>sapo</b> (bỏ ô CAREERVIET / tiêu đề).</li>
+<li>Giữ các dòng nghiêng <i>"Thông tin được tổng hợp từ…"</i>.</li>
+<li>Mọi bảng dùng format bảng lương <code>salary-table</code>.</li>
+<li>"Xem thêm" để y như Doc: đoạn <code>&lt;p&gt;&lt;strong&gt;Xem thêm:&lt;/strong&gt; …&lt;/p&gt;</code> + <code>&lt;ul&gt;</code> thường, không dựng box CSS riêng.</li>
+</ul></li>
+<li>Chèn <b>widget bảng</b> thay bảng công ty và <b>widget slider</b> sau H3 "Công ty đang tuyển nhiều nhất…". Chi tiết ở <a href="#qd-wg">mục 5</a>.</li>
+<li>Xử lý hết cảnh báo: câu thiếu so với Doc, biến lệch, khối liên quan chưa có box Xem thêm.</li>
+<li>Ghi vào tab <b>"HTML final"</b> của Doc (có rồi thì ghi đè), đọc lại so khớp.</li>
+</ol></div>
+<div>
+<div class="io"><div class="lab">Đầu vào</div>Doc đã gắn link, Source mẫu, mẫu widget GitHub</div>
+<div class="io"><div class="lab">Đầu ra</div>Tab <b>"HTML final"</b> trong Doc</div>
+<div class="io pass"><div class="lab">Đạt khi</div>Hết cảnh báo; nội dung tab đọc lại khớp <b>100%</b> bản HTML</div>
+</div></div></div>
+
+<div class="step" id="b7" style="--c:var(--p4)">
+<div class="hd"><span class="no-b">7</span><span class="ti">Tick Sheet + tab báo cáo</span><span class="ph">Chốt &amp; báo cáo</span><span class="chip" style="background:#0d9488">AI</span></div>
+<div class="bd">
+<div><div class="lab">Làm gì</div><ol>
+<li>Kiểm lại ô E đúng từ khóa của bài rồi mới tick.</li>
+<li>Tick <b>X</b> (theme), <b>Y</b> (trust), <b>AB</b> (HTML final); thêm <b>AA</b> (widget) khi bài có bảng công ty. <span class="no"><b>Không tick Z</b></span> (Dynamic).</li>
+<li>Ghi lại tab <b>"Báo cáo internal link"</b> trong Doc (xóa nội dung cũ), gồm 3 bảng:
+<ul>
+<li><b>Bảng 1 – Đối chiếu mindmap:</b> số link từng nhóm so với Rule, có dòng Tổng.</li>
+<li><b>Bảng 2 – Trust:</b> từng dòng trust gắn / bỏ và lý do.</li>
+<li><b>Bảng 3 – Thay đổi &amp; điểm cần quyết:</b> câu đã sửa/thêm/xóa, URL dưới cổng, ca đặc biệt.</li>
+</ul></li>
+<li>Tab báo cáo ghi lại <b>sau mỗi lần sửa</b>, kể cả sửa nhỏ.</li>
+</ol></div>
+<div>
+<div class="io"><div class="lab">Đầu ra</div>Sheet đã tick, tab "Báo cáo internal link" mới nhất</div>
+<div class="io pass"><div class="lab">Đạt khi</div>Đúng dòng, đúng cột; tab báo cáo khớp Doc hiện tại</div>
+</div></div></div>
+
+<div class="step" id="b8" style="--c:var(--p4)">
+<div class="hd"><span class="no-b">8</span><span class="ti">Báo cáo &amp; soát</span><span class="ph">Chốt &amp; báo cáo</span><span class="chip" style="background:#0d9488">AI</span><span class="chip" style="background:#be185d">SEO</span><span class="chip" style="background:#475569">Lead</span></div>
+<div class="bd">
+<div><div class="lab">AI báo cáo mỗi bài 1 mục</div><ul>
+<li>Link Doc tab "HTML final".</li>
+<li>Số link theme theo nhóm so với mindmap.</li>
+<li>Trust gắn / bỏ và lý do.</li>
+<li>Câu đã sửa / thêm / xóa.</li>
+<li>URL dưới cổng (nếu có), điểm lệch Rule.</li>
+<li>Các ô đã tick.</li>
+</ul></div>
+<div>
+<div class="io"><div class="lab">SEO / Lead làm</div>Đọc báo cáo + tab báo cáo, quyết các ca đặc biệt, rồi đăng bài.</div>
+<div class="io stop"><div class="lab">Cần SEO quyết</div>Anchor lệch nghĩa ngữ cảnh, Rule đổi phiên bản, bài trước T12/2026.</div>
+</div></div></div>
+
+<!-- 4. VỊ TRÍ -->
+<h2 id="vt">4. Gắn link ở đâu trong bài</h2>
+<p class="mut">Bố cục một bài Joblisting sau khi onpage, từ trên xuống. Chip cho biết loại link ở mỗi phần.</p>
+<div class="lg"><span class="chip" style="background:#15803d">Theme</span><span class="chip" style="background:#1d4ed8">Trust</span><span class="chip" style="background:#7c3aed">Widget</span><span class="chip" style="background:#475569">Giữ nguyên</span><span class="chip" style="background:#c8102e">Không gắn</span></div>
+<div class="art">
+<div class="blk"><div class="nm">Sapo<small>HTML bắt đầu từ đây</small><div class="tags"><span class="chip" style="background:#15803d">Theme</span><span class="chip" style="background:#1d4ed8">Trust</span></div></div><ul><li>Bỏ ô CAREERVIET / tiêu đề phía trên sapo khi xuất HTML.</li><li>Link theo mindmap, anchor có "việc làm" / "tuyển dụng".</li></ul></div>
+<div class="blk"><div class="nm">Heading H2 / H3<div class="tags"><span class="chip" style="background:#c8102e">Không gắn</span></div></div><ul><li>Không đặt link trong heading.</li></ul></div>
+<div class="blk"><div class="nm">Đoạn văn các mục H2<div class="tags"><span class="chip" style="background:#15803d">Theme</span><span class="chip" style="background:#1d4ed8">Trust</span></div></div><ul><li>≤ 2 link / câu, ≤ 3–4 link / H2.</li><li>Ngành / công ty đã có trong bảng thì không gắn lại.</li><li>Trust chưa có chữ: sửa nhẹ câu có sẵn hoặc thêm 1 đoạn ngắn hợp ngữ cảnh.</li></ul></div>
+<div class="blk"><div class="nm">Bảng vị trí<small>format salary-table</small><div class="tags"><span class="chip" style="background:#15803d">Theme</span></div></div><ul><li>Cột Vị trí → <code>-k</code>; 15 cặp chủ lực → <code>c{N}</code>, ô Nhóm ngành của cặp để trơn.</li><li>Cột Nhóm ngành → <code>c{N}</code>. Anchor = nguyên chữ trong ô.</li></ul></div>
+<div class="blk"><div class="nm">Mục Khu vực<div class="tags"><span class="chip" style="background:#15803d">Theme</span><span class="chip" style="background:#1d4ed8">Trust</span></div></div><ul><li>Rải link vào câu đúng ngữ cảnh: quận → câu nói về quận đó; tỉnh giáp ranh → đoạn nhắc tới tỉnh đó.</li><li>Không dồn thành 1 cục. Không rải được → 1 box Xem thêm cuối mục / cuối bài.</li><li>Bài Title: chỉ đưa tỉnh có tin của nghề đó thật.</li></ul></div>
+<div class="blk"><div class="nm">H2 "Công ty tuyển dụng nổi bật tại …"<small>+ bảng công ty → widget bảng</small><div class="tags"><span class="chip" style="background:#7c3aed">Widget</span><span class="chip" style="background:#15803d">Theme</span></div></div><ul><li>Cột 1 → trang nhà tuyển dụng; cột 2 không gắn; cột 3 (vị trí) gắn link.</li><li>Xóa câu sau bảng chỉ nhắc lại các công ty đã có trong bảng.</li></ul></div>
+<div class="blk"><div class="nm">H3 "Công ty đang tuyển nhiều nhất tại … {updated_month}"<small>+ đoạn dẫn → widget slider</small><div class="tags"><span class="chip" style="background:#7c3aed">Widget</span></div></div><ul><li>Thiếu H3 này mà bài có bảng công ty → thêm vào Doc.</li><li>Bài Job × Title: "Công ty đang tuyển nhiều nhất vị trí &lt;nghề&gt; {updated_month}".</li></ul></div>
+<div class="blk"><div class="nm">Xem thêm<small>cuối mục / cuối bài</small><div class="tags"><span class="chip" style="background:#15803d">Theme</span></div></div><ul><li>≤ 4 link, câu dẫn 3–8 chữ, mỗi dòng 1 câu chứa 1 anchor.</li><li>HTML để y như Doc (đoạn + danh sách thường).</li></ul></div>
+<div class="blk"><div class="nm">Dòng nghiêng nguồn<small>"Thông tin được tổng hợp từ…"</small><div class="tags"><span class="chip" style="background:#475569">Giữ nguyên</span></div></div><ul><li>Giữ trong HTML.</li></ul></div>
+<div class="blk"><div class="nm">2 nút footer<div class="tags"><span class="chip" style="background:#475569">Giữ nguyên</span></div></div><ul><li>Không gỡ khi xóa link cũ; HTML theo Source mẫu.</li></ul></div>
+</div>
+
+<!-- 5. QUYẾT ĐỊNH -->
+<h2 id="qd">5. Quyết định đã chốt</h2>
+<p class="mut">Đã chốt với SEO, áp dụng cho mọi bài, không hỏi lại. Điểm nào khác Rule v19 có ghi rõ.</p>
+
+<h3 id="qd-pv">Phạm vi</h3>
+<ul>
+<li>Chỉ làm bài có trong lệnh. Làm lại từ đầu kể cả bài đã tick X.</li>
+<li>Chỉ dùng <b>Rule v19</b>; bỏ mọi quy tắc internal link cũ (v17, bài chuẩn Location TPHCM / Biên Hòa…).</li>
+<li>Ghi thẳng vào Doc, sau đó báo cáo trong chat và ghi tab báo cáo. Chỉ đụng tab chính, tab "HTML final", tab "Báo cáo internal link".</li>
+</ul>
+
+<h3 id="qd-an">Anchor</h3>
+<div class="tw"><table><thead><tr><th>Trường hợp</th><th>Xử lý</th><th>Ví dụ</th></tr></thead><tbody>
+<tr><td>Anchor <b>trùng nguyên văn</b> 1 keyword trong bộ KW</td><td>Trỏ đúng URL của keyword đó (cả đoạn văn lẫn ô bảng)</td><td>"việc làm part time" → <code>parttime-k</code></td></tr>
+<tr><td>Anchor không trùng nguyên văn</td><td>Gắn theo Rule. "Gần giống" không lấy URL bộ KW</td><td></td></tr>
+<tr><td>Hai ô cùng 1 cặp chủ lực</td><td>Chỉ gắn ô có <b>volume bộ KW cao hơn</b></td><td>nhân viên QC (400) &gt; nhân viên QA (350)</td></tr>
+<tr><td>Ô chủ lực bảng vị trí</td><td>Giữ <code>c{N}</code> theo Rule, không đổi sang <code>-k</code></td><td>Kỹ sư xây dựng → <code>xay-dung-c8</code></td></tr>
+<tr><td>Trùng bộ KW nhưng URL <b>lệch nghĩa</b> ngữ cảnh</td><td><b>Không gắn</b>, báo SEO trước, ghi tab báo cáo</td><td>"Nhân viên thiết kế" nhóm Xây dựng → trang thiết kế đồ họa</td></tr>
+</tbody></table></div>
+
+<h3 id="qd-tr">Link trust</h3>
+<div class="tw"><table><thead><tr><th>Trường hợp</th><th>Xử lý</th></tr></thead><tbody>
+<tr><td>Nguồn</td><td>Dòng tab <i>Internal link trust - Core Tier 1</i> có From = URL bài và cột K = "Đã gắn". Gắn <b>đủ mọi dòng</b>.</td></tr>
+<tr><td>Trần link</td><td>Chèn độc lập với theme, <b>không tính vào trần link theme</b>. Trust luôn giữ, kể cả khi không có ngữ cảnh rải.</td></tr>
+<tr><td>Anchor</td><td>Đúng <b>nguyên văn</b> anchor ở tab trust (vd "tìm việc làm TPHCM", không dùng "việc làm TPHCM"). Anchor không dấu → viết có dấu.</td></tr>
+<tr><td>Tự trỏ về chính bài</td><td>Bỏ, ghi báo cáo</td></tr>
+<tr><td>Trùng URL với link theme</td><td>Dùng chung 1 link, không gắn 2 lần</td></tr>
+<tr><td>URL trust dưới cổng số job</td><td>Vẫn gắn, ghi báo cáo</td></tr>
+<tr><td>URL trust chuyển hướng 308</td><td>Gắn URL mới</td></tr>
+</tbody></table></div>
+
+<h3 id="qd-cty">Bảng công ty</h3>
+<div class="tw"><table><thead><tr><th>Cột</th><th>Xử lý</th></tr></thead><tbody>
+<tr><td>Cột 1 – Tên công ty</td><td>Trỏ trang nhà tuyển dụng <code>/vi/nha-tuyen-dung/&lt;slug&gt;.&lt;mã&gt;.html</code>, không trỏ trang tìm kiếm <code>-k</code>. Chỉ dùng URL bộ KW khi tên trong ô trùng nguyên văn keyword.<br><b>Tên giữ như Doc</b> (viết tắt, thiếu "Công ty TNHH", khác hoa thường vẫn giữ). Chỉ đổi khi <b>sai hoàn toàn</b> (trang hồ sơ là công ty khác, vd Elite Fitness → BIM Group).</td></tr>
+<tr><td>Cột 2 – Lĩnh vực</td><td>Không gắn</td></tr>
+<tr><td>Cột 3 – Vị trí <span class="chip" style="background:var(--amber)">khác Rule v19</span></td><td><b>Vẫn gắn link</b>: trùng nguyên văn bộ KW → URL bộ KW, không thì <code>-k</code> theo tên. Chỉ gắn khi đạt cổng và URL chưa dùng chỗ khác trong bài; vị trí lặp ở ô sau để chữ thường.</td></tr>
+<tr><td>Đoạn sau bảng</td><td>Xóa câu chỉ nhắc lại công ty đã có trong bảng (vd "Công ty X và Y hiện đang dẫn đầu bảng…"), ghi vào bảng 3 tab báo cáo.</td></tr>
+</tbody></table></div>
+
+<h3 id="qd-kv">Khu vực &amp; Xem thêm</h3>
+<ul>
+<li><b>Không dồn link</b> thành 1 cục, kể cả nhiều box liền nhau giữa bài. Rải vào câu có ngữ cảnh.</li>
+<li>Không rải được → cuối mục hoặc cuối bài (1 box Xem thêm). Link theme không có ngữ cảnh thì bỏ, miễn vẫn đủ mức tối thiểu của Rule.</li>
+<li><b>Bài Title:</b> chỉ gắn tỉnh có tin của nghề đó thật (kiểm trang <code>&lt;nghề&gt;-tai-&lt;tỉnh&gt;-kl{N}</code>; 0 tin thì không đưa tỉnh vào câu). Không gọi tỉnh dẫn đầu là nơi "mở rộng".</li>
+<li>Khung câu nên dùng: <i>"Tại thị trường [việc làm Y], …"</i>, <i>"Phần lớn [việc làm X tại Y] đến từ …"</i>. Không nối link bằng "qua [anchor]" hay "tin X trong [việc làm Y]".</li>
+</ul>
+
+<h3 id="qd-wg">Widget công ty</h3>
+<div class="tw"><table><thead><tr><th>Widget</th><th>Khi nào chèn</th><th>Quy định</th></tr></thead><tbody>
+<tr><td><b>Bảng</b><br><a class="u" href="https://github.com/huyphan-gtvseo/crv-seo-footer-table-company" target="_blank" rel="noopener">crv-seo-footer-table-company</a></td><td>Bảng nào có cột công ty (cột 1 là doanh nghiệp / công ty / nhà tuyển dụng), <b>kể cả bảng lương theo doanh nghiệp</b> có cột Mức lương</td><td>Dữ liệu lấy từ bảng trong Doc; tên 3 cột theo Doc; cột vị trí giữ link như Doc. Giữ H2 của bài, <b>bỏ h2 bên trong widget</b>.</td></tr>
+<tr><td><b>Slider</b><br><a class="u" href="https://github.com/huyphan-gtvseo/crv-seo-footer-slider-company" target="_blank" rel="noopener">crv-seo-footer-slider-company</a></td><td>Sau H3 "Công ty đang tuyển nhiều nhất tại &lt;tỉnh&gt; {updated_month}" + đoạn dẫn; thiếu H3 thì thêm vào Doc</td><td>Giữ H3 của bài, <b>bỏ h2 bên trong widget</b>. Bài Job × Title: H3 "… vị trí &lt;nghề&gt; {updated_month}".</td></tr>
+</tbody></table></div>
+<p class="mut">CSS, script, khung của 2 widget giữ nguyên 100% mẫu repo GitHub.</p>
+
+<h3 id="qd-html">HTML &amp; tick</h3>
+<ul>
+<li>HTML bắt đầu từ sapo; giữ dòng nghiêng nguồn; mọi bảng dùng <code>salary-table</code>; Xem thêm y như Doc.</li>
+<li>Tab mới tên <b>"HTML final"</b>; có rồi thì ghi đè.</li>
+<li>Tick <b>X / Y / AA / AB</b>; <span class="no"><b>không tick Z</b></span>.</li>
+</ul>
+
+<!-- 6. CHECKLIST -->
+<h2 id="ck">6. Checklist lỗi trước khi ghi Doc</h2>
+<p class="mut">Các lỗi đã bị nhắc. Kiểm từng dòng sau khi chạy thử, trước khi ghi Doc. Ô đánh dấu chỉ lưu trên trình duyệt đang mở.</p>
+<div class="ck"><b id="ckn">0 / 14</b><div class="bar"><i id="ckb"></i></div><button class="btn" id="ckr" type="button">Bỏ đánh dấu</button></div>
+<div class="tw"><table id="cktb"><thead><tr><th></th><th>#</th><th>Kiểm</th><th>Đúng</th><th>Sai</th></tr></thead><tbody>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 1"></td><td>1</td><td><b>Chỉ Rule v19</b></td><td>Theo trang Rule v19 hiện tại</td><td>Áp quy tắc v17, bài chuẩn TPHCM / Biên Hòa</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 2"></td><td>2</td><td><b>Anchor khớp bộ KW nguyên văn</b> (đoạn văn và ô bảng)</td><td>Trùng nguyên văn → URL keyword đó</td><td>"Gần giống" cũng lấy URL bộ KW</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 3"></td><td>3</td><td><b>Hai ô cùng cặp chủ lực</b></td><td>Gắn ô volume bộ KW cao hơn</td><td>Chọn theo con số trên trang Rule; gắn cả 2 ô</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 4"></td><td>4</td><td><b>Bảng công ty</b></td><td>Cột 1 → <code>/vi/nha-tuyen-dung/…</code>; tên giữ như Doc; cột 3 gắn link</td><td>Cột 1 trỏ <code>-k</code>; tự sửa tên công ty khi chỉ viết tắt</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 5"></td><td>5</td><td><b>Không dồn link 1 cục</b></td><td>Rải vào câu đúng khu vực / tỉnh; còn lại xuống cuối mục / cuối bài</td><td>Đoạn liệt kê nhiều link; nhiều box Xem thêm liền nhau giữa bài</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 6"></td><td>6</td><td><b>Câu thêm vào ngắn</b></td><td>8–15 chữ, có nghĩa; câu dẫn box 3–8 chữ</td><td>Anchor đứng trơn; mở đầu câu bằng anchor; câu dẫn nhắc lại anchor</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 7"></td><td>7</td><td><b>Trust đủ và đúng</b></td><td>Đủ mọi dòng "Đã gắn", anchor nguyên văn, tự trỏ bỏ, trùng theme dùng chung</td><td>"việc làm TPHCM" thay cho "tìm việc làm TPHCM"; sót dòng</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 8"></td><td>8</td><td><b>Ca lệch nghĩa</b></td><td>Không gắn, báo SEO trước, ghi tab báo cáo</td><td>Gắn vì anchor khớp bộ KW</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 9"></td><td>9</td><td><b>Widget công ty</b></td><td>Mọi bảng có cột công ty đều thành widget; giữ heading bài, bỏ h2 trong widget</td><td>Bỏ sót bảng lương theo doanh nghiệp; lặp tiêu đề</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 10"></td><td>10</td><td><b>"Xem thêm" trong HTML</b></td><td>Đoạn + danh sách thường như Doc</td><td>Dựng box có CSS riêng</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 11"></td><td>11</td><td><b>Câu thừa sau bảng công ty</b></td><td>Xóa câu chỉ nhắc lại công ty trong bảng</td><td>Giữ "Công ty X và Y hiện đang dẫn đầu bảng…"</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 12"></td><td>12</td><td><b>Ô chủ lực giữ <code>c{N}</code></b></td><td>Kỹ sư xây dựng → <code>xay-dung-c8</code></td><td>Đổi sang trang <code>-k</code> riêng</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 13"></td><td>13</td><td><b>Số liệu &amp; giọng văn</b></td><td>Số liệu đúng thực tế, câu văn tự nhiên</td><td>Bịa số; câu kiểu hướng dẫn thao tác</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 14"></td><td>14</td><td><b>Mục Khu vực bài Title</b></td><td>Chỉ tỉnh có tin của nghề; "Tại thị trường [việc làm Y], …"</td><td>Đưa tỉnh 0 tin; "qua [anchor]"; gọi tỉnh dẫn đầu là nơi "mở rộng"</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 15"></td><td>15</td><td><b>Title × Tỉnh bài Location tỉnh</b></td><td>Chỉ nghề × tỉnh: <code>&lt;nghề&gt;-tai-&lt;tỉnh&gt;-kl{N}</code>, anchor "tuyển dụng &lt;chức danh&gt; tại &lt;tỉnh&gt;"; thiếu nghề đạt cổng thì để thiếu</td><td>Gắn ngành / kỹ năng × tỉnh (ngân hàng, xây dựng, kế toán, IT, tiếng Trung… + tỉnh) rồi tính là Title × Tỉnh</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 16"></td><td>16</td><td><b>Anchor quận/huyện &amp; câu thêm vào</b></td><td>"việc làm &lt;quận&gt;", chọn keyword volume cao nhất cùng URL; chỉ kèm tỉnh khi trùng tên nơi khác (Tân Châu Tây Ninh); câu thêm có chủ ngữ, lý do rõ, không lặp một khuôn; trust đặt ở câu đúng ngữ cảnh</td><td>"việc làm Bến Lức Long An"; câu chở link khi hạng mục đã đủ; "tin … cũng trong tầm đi lại"; gom link trust vào đoạn khác chủ đề</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 17"></td><td>17</td><td><b>Trust và theme đếm riêng</b></td><td>Mọi hạng mục mindmap (Tỉnh 5–6, Work mode, đoạn văn 11–15) chỉ đếm link theme; xem dòng THEME của báo cáo</td><td>Lấy link trust bù cho hạng mục theme; gỡ link theme vì "trust đã đủ"</td></tr>
+</tbody></table></div>
+
+<!-- 7. TÀI LIỆU -->
+<h2 id="tl">7. Tài liệu nguồn &amp; cột tick</h2>
+<div class="src"><b>Tài liệu gốc của quy trình:</b> <a href="https://docs.google.com/spreadsheets/d/1I4cdOJnU8PmyhAopv5fbFlMDThRJOlEruFYgV3Wh7HY/edit" target="_blank" rel="noopener">Quy trình publish Joblisting</a> (Google Sheet)</div>
+<div class="tw"><table><thead><tr><th>Nhóm</th><th>Tài liệu</th><th>Dùng ở bước</th><th>Ghi chú</th></tr></thead><tbody>
+<tr><td>Đầu vào</td><td><a href="https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787" target="_blank" rel="noopener">TRIỂN KHAI CONTENT JOB LISTING</a></td><td>B1, B7</td><td>Danh sách bài; chỉ làm bài từ T12/2026</td></tr>
+<tr><td>Quy tắc</td><td><a href="https://huyphan-gtvseo.github.io/Careerviet/internal-link/CRV_internal-link-theme-auto.html" target="_blank" rel="noopener">Rule Internal link theme (v19)</a></td><td>B1, B2, B3</td><td>Mindmap, số link, luật bảng, anchor, luật cấm</td></tr>
+<tr><td>Quy tắc</td><td><a href="https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=491529049#gid=491529049" target="_blank" rel="noopener">0. Bộ KW Joblisting - Tổng</a></td><td>B2, B3, B4</td><td>URL khóa của anchor</td></tr>
+<tr><td>Dữ liệu link</td><td><a href="https://docs.google.com/spreadsheets/d/1LNjLfxB5a124-9_TauZ5fZRdrNW-4NI_EnFomJ6lRB0/edit?gid=1074129764#gid=1074129764" target="_blank" rel="noopener">Internal link trust - Core Tier 1</a></td><td>B1, B3, B4</td><td>Dòng From = URL bài, cột K "Đã gắn"</td></tr>
+<tr><td>Widget</td><td><a href="https://github.com/huyphan-gtvseo/crv-seo-footer-table-company" target="_blank" rel="noopener">Widget bảng công ty</a></td><td>B6</td><td>Repo GitHub</td></tr>
+<tr><td>Widget</td><td><a href="https://github.com/huyphan-gtvseo/crv-seo-footer-slider-company" target="_blank" rel="noopener">Widget slider công ty</a></td><td>B6</td><td>Repo GitHub</td></tr>
+<tr><td>Định dạng</td><td><a href="https://docs.google.com/document/d/1MNIyuCelLevegWBnlPLoZMFRmlU_yMbe6vurTDloNrs/edit?usp=sharing" target="_blank" rel="noopener">Source mẫu</a></td><td>B6</td><td>Định dạng HTML, CSS bảng, footer 2 nút</td></tr>
+</tbody></table></div>
+
+<h3>Cột trong tab TRIỂN KHAI CONTENT JOB LISTING</h3>
+<div class="tw"><table><thead><tr><th>Cột</th><th>Nghĩa</th><th>Ai ghi</th><th>Khi nào</th></tr></thead><tbody>
+<tr><td><b>D</b></td><td>Loại bài (intent)</td><td>—</td><td>Đọc ở B2</td></tr>
+<tr><td><b>E</b></td><td>Từ khóa bài</td><td>—</td><td>Tìm bài ở B1, kiểm lại trước khi tick</td></tr>
+<tr><td><b>N</b></td><td>Link Doc</td><td>—</td><td>Đọc ở B1</td></tr>
+<tr><td><b>X</b></td><td>Đã gắn link theme</td><td>AI</td><td>B7</td></tr>
+<tr><td><b>Y</b></td><td>Đã gắn link trust</td><td>AI</td><td>B7</td></tr>
+<tr><td><b>Z</b></td><td>Dynamic</td><td class="no"><b>Không tick</b></td><td>—</td></tr>
+<tr><td><b>AA</b></td><td>Đã chèn widget công ty</td><td>AI</td><td>B7, chỉ khi bài có bảng công ty</td></tr>
+<tr><td><b>AB</b></td><td>Đã có HTML final</td><td>AI</td><td>B7</td></tr>
+</tbody></table></div>
+
+<h3>Các tab trong Doc bài</h3>
+<div class="tw"><table><thead><tr><th>Tab</th><th>Nội dung</th><th>Ghi ở bước</th></tr></thead><tbody>
+<tr><td>Tab chính</td><td>Bài viết đã gắn link theme + trust, box Xem thêm, H3 slider (nếu thêm)</td><td>B4, B5</td></tr>
+<tr><td>HTML final</td><td>Mã HTML hoàn chỉnh kèm widget</td><td>B6</td></tr>
+<tr><td>Báo cáo internal link</td><td>3 bảng: đối chiếu mindmap, trust, thay đổi &amp; điểm cần quyết</td><td>B7 (ghi lại sau mỗi lần sửa)</td></tr>
+</tbody></table></div>
+
+<!-- 8. KỸ THUẬT -->
+<h2 id="kt">8. Chi tiết kỹ thuật</h2>
+<p class="mut">Dành cho người chạy công cụ. Công cụ chạy bằng Node, xác thực Google qua service account; Doc và Sheet phải chia sẻ cho email service account.</p>
+<details>
+<summary>Lệnh theo từng bước</summary>
+<div class="tw"><table><thead><tr><th>Bước</th><th>Lệnh</th><th>Làm gì</th></tr></thead><tbody>
+<tr><td>B1</td><td><code>node lay-rule.mjs</code></td><td>Tải Rule mới nhất</td></tr>
+<tr><td>B1</td><td><code>node lay-du-lieu.mjs [--moi]</code></td><td>Tải bộ KW + tab trust (cache theo ngày)</td></tr>
+<tr><td>B1</td><td><code>node lay-bai.mjs &lt;dòng | a-b | "từ khóa"&gt;</code></td><td>Tìm bài trong Sheet → thư mục <code>lam/&lt;dòng&gt;-&lt;slug&gt;/</code></td></tr>
+<tr><td>B1</td><td><code>node chuan-bi.mjs &lt;dir&gt;</code></td><td>Tải Doc (lưu bản gốc lần đầu), tạo <code>doc.txt</code> đánh số đoạn/bảng, <code>trust.json</code></td></tr>
+<tr><td>B2</td><td><code>node tra-kw.mjs "chữ"</code></td><td>Tra URL khóa trong bộ KW</td></tr>
+<tr><td>B2, B4</td><td><code>node kiem-url.mjs --url … | --doc &lt;dir&gt;</code></td><td>Cổng URL: 200, canonical, index, số job</td></tr>
+<tr><td>B4</td><td><code>node sua-doc.mjs &lt;dir&gt; &lt;spec.json&gt; [--thu]</code></td><td>Sửa Doc theo kế hoạch (<code>--thu</code> = chạy thử)</td></tr>
+<tr><td>B4</td><td><code>node kiem-anchor.mjs &lt;dir&gt;</code></td><td>Đối chiếu anchor với bộ KW + tab trust</td></tr>
+<tr><td>B4</td><td><code>node bao-cao.mjs &lt;dir&gt;</code></td><td>Đếm link, mật độ, URL lặp / tự trỏ / dưới cổng</td></tr>
+<tr><td>B6</td><td><code>node cong-ty.mjs &lt;dir&gt;</code></td><td>Tra mã NTD, tên, logo cho bảng công ty</td></tr>
+<tr><td>B6</td><td><code>node doc-sang-html.mjs &lt;dir&gt;</code></td><td>Doc → <code>html-final.html</code> + widget</td></tr>
+<tr><td>B6</td><td><code>node ghi-tab-html.mjs &lt;dir&gt; [--thu]</code></td><td>Ghi tab "HTML final", đọc lại so khớp</td></tr>
+<tr><td>B7</td><td><code>node tick.mjs &lt;dir&gt; --cot X,Y,AA,AB [--thu]</code></td><td>Tick Sheet (chặn cột Z)</td></tr>
+<tr><td>B7</td><td><code>node ghi-tab-bao-cao.mjs &lt;dir&gt; &lt;bao-cao-tab.json&gt;</code></td><td>Ghi lại tab "Báo cáo internal link"</td></tr>
+</tbody></table></div>
+</details>
+<details>
+<summary>Khuôn kế hoạch gắn link (spec)</summary>
+<pre style="overflow-x:auto;background:var(--soft);border-radius:6px;padding:10px;font:12.5px/1.5 ui-monospace,Consolas,monospace">{"ops":[
+ {"op":"go-het-link"},
+ {"op":"link","bang":3,"hang":4,"cot":1,"url":"...","loai":"theme-bang"},
+ {"op":"link","text":"tất cả việc làm","ctx":"chữ trong đoạn","url":"...","loai":"theme"},
+ {"op":"replace","old":"câu cũ","new":"câu mới có [anchor](url)","loai":"trust"},
+ {"op":"them-doan","sau":"chữ của đoạn đứng trước","text":"đoạn mới [anchor](url)","kieu":"NORMAL_TEXT|HEADING_3"},
+ {"op":"them-box","sau":"chữ của đoạn","boxes":[{"dan":"câu dẫn","links":[{"cau":"Câu có [anchor](url)."}]}]},
+ {"op":"unlink","text":"..."}, {"op":"xoa","text":"..."}
+]}</pre>
+</details>
+<details>
+<summary>Khôi phục khi ghi nhầm</summary>
+<ul>
+<li>Bản gốc Doc trước lần sửa đầu tiên: <code>lam/&lt;dir&gt;/goc-*.json</code>.</li>
+<li>Nhật ký mọi lần ghi: <code>lam/&lt;dir&gt;/nhat-ky.txt</code>.</li>
+</ul>
+</details>
+
+</main>
+</div>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav.side a'));
+  var hs=[].slice.call(document.querySelectorAll('main h2[id], main .step[id]'));
+  function spy(){
+    var cur=hs[0];
+    hs.forEach(function(h){if(h.getBoundingClientRect().top<140)cur=h;});
+    if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)cur=document.getElementById('kt');
+    var main=cur.classList.contains('step')?'cb':cur.id;
+    links.forEach(function(a){var h=a.getAttribute('href').slice(1);a.classList.toggle('on',h===cur.id||h===main);});
+  }
+  window.addEventListener('scroll',spy,{passive:true});spy();
+
+  // Checklist: lưu trên trình duyệt
+  var KEY='crv-onpage-jl-checklist';
+  var boxes=[].slice.call(document.querySelectorAll('#cktb input[type=checkbox]'));
+  var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+  function upd(){
+    var n=0,st={};
+    boxes.forEach(function(b,i){if(b.checked){n++;st[i]=1;}b.closest('tr').classList.toggle('done',b.checked);});
+    document.getElementById('ckn').textContent=n+' / '+boxes.length;
+    document.getElementById('ckb').style.width=(n/boxes.length*100)+'%';
+    try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}
+  }
+  boxes.forEach(function(b,i){b.checked=!!saved[i];b.addEventListener('change',upd);});
+  document.getElementById('ckr').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false;});upd();});
+  upd();
+})();
+</script>
 </body>
 </html>
