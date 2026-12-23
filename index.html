@@ -126,7 +126,7 @@ tr.done td:nth-child(3){text-decoration:line-through}
 </nav>
 <main>
 <h1>Quy trình onpage Joblisting CareerViet</h1>
-<p class="mut">Từ Doc hoàn chỉnh → internal link theme + trust → HTML final + widget công ty · áp dụng bài Joblisting từ <b>T12/2026</b> · theo <a href="https://huyphan-gtvseo.github.io/Careerviet/internal-link/CRV_internal-link-theme-auto.html" target="_blank" rel="noopener">Rule internal link theme v19</a> · cập nhật 22/12/2026</p>
+<p class="mut">Từ Doc hoàn chỉnh → internal link theme + trust → HTML final + widget công ty · áp dụng bài Joblisting từ <b>T12/2026</b> · theo <a href="https://huyphan-gtvseo.github.io/Careerviet/internal-link/CRV_internal-link-theme-auto.html" target="_blank" rel="noopener">Rule internal link theme v19</a> · cập nhật 23/12/2026</p>
 
 <!-- 1. TỔNG QUAN -->
 <h2 id="tq">1. Tổng quan</h2>
@@ -143,7 +143,7 @@ tr.done td:nth-child(3){text-decoration:line-through}
 <div class="outs">
 <div class="out"><span class="n">1</span><b>Doc đã gắn link</b>Link cũ gỡ hết, link theme + trust gắn lại theo Rule v19.</div>
 <div class="out"><span class="n">2</span><b>Tab "HTML final"</b>Mã HTML theo Source mẫu, có widget bảng + slider công ty.</div>
-<div class="out"><span class="n">3</span><b>Tab "Báo cáo internal link"</b>3 bảng: đối chiếu mindmap, trust, thay đổi &amp; điểm cần quyết.</div>
+<div class="out"><span class="n">3</span><b>Tab "Báo cáo internal link"</b>Bảng 0 tổng số link (theme / trust) + 3 bảng: đối chiếu mindmap, trust, thay đổi &amp; điểm cần quyết.</div>
 <div class="out"><span class="n">4</span><b>Tick Sheet</b>Cột X, Y, AB (+ AA nếu có widget). Không tick Z.</div>
 </div>
 
@@ -332,8 +332,16 @@ tr.done td:nth-child(3){text-decoration:line-through}
 <div><div class="lab">Làm gì</div><ol>
 <li>Kiểm lại ô E đúng từ khóa của bài rồi mới tick.</li>
 <li>Tick <b>X</b> (theme), <b>Y</b> (trust), <b>AB</b> (HTML final); thêm <b>AA</b> (widget) khi bài có bảng công ty. <span class="no"><b>Không tick Z</b></span> (Dynamic).</li>
-<li>Ghi lại tab <b>"Báo cáo internal link"</b> trong Doc (xóa nội dung cũ), gồm 3 bảng:
+<li><b>Đếm tổng số link đã đi, tách theme / trust</b> (23/12): chạy <code>bao-cao.mjs</code> sau lần ghi Doc cuối cùng. Báo cáo in mục "TỔNG SỐ LINK ĐÃ ĐI" và ghi <code>bao-cao-tong.json</code>:
 <ul>
+<li><b>Theme:</b> đoạn văn theo mindmap (trừ quận) · quận/huyện · bảng vị trí · bảng công ty (tên + vị trí).</li>
+<li><b>Trust:</b> link có URL thuộc dòng "Đã gắn" của tab trust (kể cả link dùng chung URL với theme, hoặc URL trust đã chuyển hướng nhưng cùng mã công ty) · số dòng "Đã gắn" có trong bài / tổng.</li>
+<li><b>Nút CTA</b> (CV Hay, AI Matching) đếm riêng, không tính theme / trust.</li>
+<li><b>Tổng</b> = theme + trust + CTA, phải bằng số link trong Doc.</li>
+</ul></li>
+<li>Ghi lại tab <b>"Báo cáo internal link"</b> trong Doc (xóa nội dung cũ), gồm 4 bảng:
+<ul>
+<li><b>Bảng 0 – Tổng số link đã đi (theme / trust):</b> <code>ghi-tab-bao-cao.mjs</code> tự chèn từ <code>bao-cao-tong.json</code>; số liệu cũ hơn Doc thì công cụ dừng, phải chạy lại <code>bao-cao.mjs</code>.</li>
 <li><b>Bảng 1 – Đối chiếu mindmap:</b> số link từng nhóm so với Rule, có dòng Tổng.</li>
 <li><b>Bảng 2 – Trust:</b> từng dòng trust gắn / bỏ và lý do.</li>
 <li><b>Bảng 3 – Thay đổi &amp; điểm cần quyết:</b> câu đã sửa/thêm/xóa, URL dưới cổng, ca đặc biệt.</li>
@@ -350,6 +358,7 @@ tr.done td:nth-child(3){text-decoration:line-through}
 <div class="bd">
 <div><div class="lab">AI báo cáo mỗi bài 1 mục</div><ul>
 <li>Link Doc tab "HTML final".</li>
+<li>Tổng số link đã đi: theme / trust / CTA.</li>
 <li>Số link theme theo nhóm so với mindmap.</li>
 <li>Trust gắn / bỏ và lý do.</li>
 <li>Câu đã sửa / thêm / xóa.</li>
@@ -496,7 +505,7 @@ tr.done td:nth-child(3){text-decoration:line-through}
 <div class="tw"><table><thead><tr><th>Tab</th><th>Nội dung</th><th>Ghi ở bước</th></tr></thead><tbody>
 <tr><td>Tab chính</td><td>Bài viết đã gắn link theme + trust, box Xem thêm, H3 slider (nếu thêm)</td><td>B4, B5</td></tr>
 <tr><td>HTML final</td><td>Mã HTML hoàn chỉnh kèm widget</td><td>B6</td></tr>
-<tr><td>Báo cáo internal link</td><td>3 bảng: đối chiếu mindmap, trust, thay đổi &amp; điểm cần quyết</td><td>B7 (ghi lại sau mỗi lần sửa)</td></tr>
+<tr><td>Báo cáo internal link</td><td>Bảng 0 tổng số link (theme / trust / CTA) + 3 bảng: đối chiếu mindmap, trust, thay đổi &amp; điểm cần quyết</td><td>B7 (ghi lại sau mỗi lần sửa)</td></tr>
 </tbody></table></div>
 
 <!-- 8. KỸ THUẬT -->
@@ -513,12 +522,12 @@ tr.done td:nth-child(3){text-decoration:line-through}
 <tr><td>B2, B4</td><td><code>node kiem-url.mjs --url … | --doc &lt;dir&gt;</code></td><td>Cổng URL: 200, canonical, index, số job</td></tr>
 <tr><td>B4</td><td><code>node sua-doc.mjs &lt;dir&gt; &lt;spec.json&gt; [--thu]</code></td><td>Sửa Doc theo kế hoạch (<code>--thu</code> = chạy thử)</td></tr>
 <tr><td>B4</td><td><code>node kiem-anchor.mjs &lt;dir&gt;</code></td><td>Đối chiếu anchor với bộ KW + tab trust</td></tr>
-<tr><td>B4</td><td><code>node bao-cao.mjs &lt;dir&gt;</code></td><td>Đếm link, mật độ, URL lặp / tự trỏ / dưới cổng</td></tr>
+<tr><td>B4, B7</td><td><code>node bao-cao.mjs &lt;dir&gt;</code></td><td>Đếm link, mật độ, URL lặp / tự trỏ / dưới cổng; <b>tổng số link theme / trust / CTA</b> → <code>bao-cao-tong.json</code> (chạy lại sau lần ghi Doc cuối)</td></tr>
 <tr><td>B6</td><td><code>node cong-ty.mjs &lt;dir&gt;</code></td><td>Tra mã NTD, tên, logo cho bảng công ty</td></tr>
 <tr><td>B6</td><td><code>node doc-sang-html.mjs &lt;dir&gt;</code></td><td>Doc → <code>html-final.html</code> + widget</td></tr>
 <tr><td>B6</td><td><code>node ghi-tab-html.mjs &lt;dir&gt; [--thu]</code></td><td>Ghi tab "HTML final", đọc lại so khớp</td></tr>
 <tr><td>B7</td><td><code>node tick.mjs &lt;dir&gt; --cot X,Y,AA,AB [--thu]</code></td><td>Tick Sheet (chặn cột Z)</td></tr>
-<tr><td>B7</td><td><code>node ghi-tab-bao-cao.mjs &lt;dir&gt; &lt;bao-cao-tab.json&gt;</code></td><td>Ghi lại tab "Báo cáo internal link"</td></tr>
+<tr><td>B7</td><td><code>node ghi-tab-bao-cao.mjs &lt;dir&gt; &lt;bao-cao-tab.json&gt;</code></td><td>Ghi lại tab "Báo cáo internal link", tự chèn Bảng 0 tổng số link theme / trust</td></tr>
 </tbody></table></div>
 </details>
 <details>
