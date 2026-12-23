@@ -252,7 +252,7 @@ tr.done td:nth-child(3){text-decoration:line-through}
 <div class="mini"><span class="b">① Gỡ hết link cũ</span><span class="a">→</span><span class="b">② Bảng vị trí</span><span class="a">→</span><span class="b">③ Bảng công ty</span><span class="a">→</span><span class="b">④ Đoạn văn</span><span class="a">→</span><span class="b">⑤ Trust</span><span class="a">→</span><span class="b">⑥ H3 slider</span></div>
 <ol>
 <li><b>Gỡ hết link cũ</b>, giữ 2 nút footer. Làm lại từ đầu kể cả bài đã tick X.</li>
-<li><b>Bảng vị trí:</b> cột Vị trí → trang <code>-k</code>; ô thuộc <b>15 cặp chủ lực</b> → <code>c{N}</code> (vd Kỹ sư xây dựng → <code>xay-dung-c8</code>), ô Nhóm ngành của cặp đó để trơn. Hai ô cùng 1 cặp → chỉ gắn ô có volume bộ KW cao hơn. Cột Nhóm ngành → <code>c{N}</code>. Anchor = nguyên chữ trong ô.</li>
+<li><b>Bảng vị trí:</b> cột Vị trí → trang <code>-k</code>; ô thuộc <b>15 cặp chủ lực</b> → <code>c{N}</code> (vd Kỹ sư xây dựng → <code>xay-dung-c8</code>), ô Nhóm ngành của cặp đó để trơn. Hai ô cùng khóa 1 URL → URL đó cho ô có volume bộ KW cao hơn, ô còn lại gắn <code>-k</code> riêng nếu qua cổng (23/12). Cột Nhóm ngành → <code>c{N}</code>. Anchor = nguyên chữ trong ô.</li>
 <li><b>Bảng công ty:</b> cột 1 → trang nhà tuyển dụng; cột 2 không gắn; cột 3 (vị trí) gắn link. Xem <a href="#qd-cty">mục 5</a>.</li>
 <li><b>Đoạn văn:</b> số link theo mindmap; anchor có "việc làm"/"tuyển dụng"; ≤ 2 link/câu, ≤ 3–4 link/H2 (trừ mục Khu vực); không link trong heading; ngành/công ty đã có trong bảng thì không gắn lại ở đoạn văn; xóa anchor khu vực &lt; 10 job còn sót.</li>
 <li><b>Trust:</b> gắn đủ các dòng "Đã gắn", đúng anchor + URL; chưa có chữ thì sửa nhẹ câu có sẵn hoặc thêm 1 đoạn ngắn ở H2 hợp ngữ cảnh.</li>
@@ -393,7 +393,9 @@ tr.done td:nth-child(3){text-decoration:line-through}
 <div class="tw"><table><thead><tr><th>Trường hợp</th><th>Xử lý</th><th>Ví dụ</th></tr></thead><tbody>
 <tr><td>Anchor <b>trùng nguyên văn</b> 1 keyword trong bộ KW</td><td>Trỏ đúng URL của keyword đó (cả đoạn văn lẫn ô bảng)</td><td>"việc làm part time" → <code>parttime-k</code></td></tr>
 <tr><td>Anchor không trùng nguyên văn</td><td>Gắn theo Rule. "Gần giống" không lấy URL bộ KW</td><td></td></tr>
-<tr><td>Hai ô cùng 1 cặp chủ lực</td><td>Chỉ gắn ô có <b>volume bộ KW cao hơn</b></td><td>nhân viên QC (400) &gt; nhân viên QA (350)</td></tr>
+<tr><td>Hai ô cùng khóa 1 URL bộ KW</td><td>URL cho ô có <b>volume bộ KW cao hơn</b>; ô còn lại gắn <code>-k</code> riêng nếu qua cổng (23/12)</td><td>Nhân viên QC (400) → c42; Nhân viên QA (350) → nhan-vien-qa-k</td></tr>
+<tr><td><b>Luật tuyệt đối</b></td><td>1 anchor <b>không</b> trỏ 2 URL khác nhau trong bài (23/12)</td><td>kiem-anchor báo "1 ANCHOR 2 URL" phải bằng 0</td></tr>
+<tr><td>Ô bảng ưu tiên gắn hết</td><td>URL ô bảng trùng link đoạn văn → bảng giữ link, gỡ ở đoạn văn; không cố gắn ô dưới cổng / tự trỏ (23/12)</td><td>Quay dựng phim (bảng) giữ quay-dung-phim-k</td></tr>
 <tr><td>Ô chủ lực bảng vị trí</td><td>Giữ <code>c{N}</code> theo Rule, không đổi sang <code>-k</code></td><td>Kỹ sư xây dựng → <code>xay-dung-c8</code></td></tr>
 <tr><td>Trùng bộ KW nhưng URL <b>lệch nghĩa</b> ngữ cảnh</td><td><b>Không gắn</b>, báo SEO trước, ghi tab báo cáo</td><td>"Nhân viên thiết kế" nhóm Xây dựng → trang thiết kế đồ họa</td></tr>
 </tbody></table></div>
@@ -411,7 +413,7 @@ tr.done td:nth-child(3){text-decoration:line-through}
 
 <h3 id="qd-cty">Bảng công ty</h3>
 <div class="tw"><table><thead><tr><th>Cột</th><th>Xử lý</th></tr></thead><tbody>
-<tr><td>Cột 1 – Tên công ty</td><td>Trỏ trang nhà tuyển dụng <code>/vi/nha-tuyen-dung/&lt;slug&gt;.&lt;mã&gt;.html</code>, không trỏ trang tìm kiếm <code>-k</code>. Chỉ dùng URL bộ KW khi tên trong ô trùng nguyên văn keyword.<br><b>Tên giữ như Doc</b> (viết tắt, thiếu "Công ty TNHH", khác hoa thường vẫn giữ). Chỉ đổi khi <b>sai hoàn toàn</b> (trang hồ sơ là công ty khác, vd Elite Fitness → BIM Group).</td></tr>
+<tr><td>Cột 1 – Tên công ty</td><td>Trỏ trang nhà tuyển dụng <code>/vi/nha-tuyen-dung/&lt;slug&gt;.&lt;mã&gt;.html</code>, không trỏ trang tìm kiếm <code>-k</code>. Chỉ dùng URL bộ KW khi tên trong ô trùng nguyên văn keyword.<br><b>Tên lấy đúng theo trang hồ sơ CareerViet</b>, cả trong bảng Doc (23/12). Link công ty trong bảng Doc thêm <code>?source=CRV&amp;medium=seofooter&amp;campaign=companies</code> như widget.</td></tr>
 <tr><td>Cột 2 – Lĩnh vực</td><td>Không gắn</td></tr>
 <tr><td>Cột 3 – Vị trí <span class="chip" style="background:var(--amber)">khác Rule v19</span></td><td><b>Vẫn gắn link</b>: trùng nguyên văn bộ KW → URL bộ KW, không thì <code>-k</code> theo tên. Chỉ gắn khi đạt cổng và URL chưa dùng chỗ khác trong bài; vị trí lặp ở ô sau để chữ thường.</td></tr>
 <tr><td>Đoạn sau bảng</td><td>Xóa câu chỉ nhắc lại công ty đã có trong bảng (vd "Công ty X và Y hiện đang dẫn đầu bảng…"), ghi vào bảng 3 tab báo cáo.</td></tr>
@@ -427,7 +429,7 @@ tr.done td:nth-child(3){text-decoration:line-through}
 
 <h3 id="qd-wg">Widget công ty</h3>
 <div class="tw"><table><thead><tr><th>Widget</th><th>Khi nào chèn</th><th>Quy định</th></tr></thead><tbody>
-<tr><td><b>Bảng</b><br><a class="u" href="https://github.com/huyphan-gtvseo/crv-seo-footer-table-company" target="_blank" rel="noopener">crv-seo-footer-table-company</a></td><td>Bảng nào có cột công ty (cột 1 là doanh nghiệp / công ty / nhà tuyển dụng), <b>kể cả bảng lương theo doanh nghiệp</b> có cột Mức lương</td><td>Dữ liệu lấy từ bảng trong Doc; tên 3 cột theo Doc; cột vị trí giữ link như Doc. Giữ H2 của bài, <b>bỏ h2 bên trong widget</b>.</td></tr>
+<tr><td><b>Bảng</b><br><a class="u" href="https://github.com/huyphan-gtvseo/crv-seo-footer-table-company" target="_blank" rel="noopener">crv-seo-footer-table-company</a></td><td>Bảng nào có cột công ty (cột 1 là doanh nghiệp / công ty / nhà tuyển dụng), <b>kể cả bảng lương theo doanh nghiệp</b> có cột Mức lương</td><td>Dữ liệu lấy từ bảng trong Doc; tên 3 cột theo Doc; <b>tên công ty hiển thị theo trang hồ sơ CareerViet</b> (bảng trong Doc vẫn giữ tên như Doc); cột vị trí giữ link như Doc. Giữ H2 của bài, <b>bỏ h2 bên trong widget</b>.</td></tr>
 <tr><td><b>Slider</b><br><a class="u" href="https://github.com/huyphan-gtvseo/crv-seo-footer-slider-company" target="_blank" rel="noopener">crv-seo-footer-slider-company</a></td><td>Sau H3 "Công ty đang tuyển nhiều nhất tại &lt;tỉnh&gt; {updated_month}" + đoạn dẫn; thiếu H3 thì thêm vào Doc</td><td>Giữ H3 của bài, <b>bỏ h2 bên trong widget</b>. Bài Job × Title: H3 "… vị trí &lt;nghề&gt; {updated_month}".</td></tr>
 </tbody></table></div>
 <p class="mut">CSS, script, khung của 2 widget giữ nguyên 100% mẫu repo GitHub.</p>
@@ -446,8 +448,8 @@ tr.done td:nth-child(3){text-decoration:line-through}
 <div class="tw"><table id="cktb"><thead><tr><th></th><th>#</th><th>Kiểm</th><th>Đúng</th><th>Sai</th></tr></thead><tbody>
 <tr><td class="cb"><input type="checkbox" aria-label="Lỗi 1"></td><td>1</td><td><b>Chỉ Rule v19</b></td><td>Theo trang Rule v19 hiện tại</td><td>Áp quy tắc v17, bài chuẩn TPHCM / Biên Hòa</td></tr>
 <tr><td class="cb"><input type="checkbox" aria-label="Lỗi 2"></td><td>2</td><td><b>Anchor khớp bộ KW nguyên văn</b> (đoạn văn và ô bảng)</td><td>Trùng nguyên văn → URL keyword đó</td><td>"Gần giống" cũng lấy URL bộ KW</td></tr>
-<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 3"></td><td>3</td><td><b>Hai ô cùng cặp chủ lực</b></td><td>Gắn ô volume bộ KW cao hơn</td><td>Chọn theo con số trên trang Rule; gắn cả 2 ô</td></tr>
-<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 4"></td><td>4</td><td><b>Bảng công ty</b></td><td>Cột 1 → <code>/vi/nha-tuyen-dung/…</code>; tên giữ như Doc; cột 3 gắn link</td><td>Cột 1 trỏ <code>-k</code>; tự sửa tên công ty khi chỉ viết tắt</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 3"></td><td>3</td><td><b>Hai ô cùng khóa 1 URL</b></td><td>URL cho ô volume bộ KW cao hơn, ô kia gắn -k riêng nếu qua cổng</td><td>Chọn theo con số trên trang Rule; gắn cả 2 ô cùng 1 URL; để trơn ô kia dù -k qua cổng</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 4"></td><td>4</td><td><b>Bảng công ty</b></td><td>Cột 1 → <code>/vi/nha-tuyen-dung/…?source=CRV…</code>; tên theo trang hồ sơ; cột 3 gắn link</td><td>Cột 1 trỏ <code>-k</code>; giữ tên viết tắt khác hồ sơ; link công ty thiếu mã theo dõi</td></tr>
 <tr><td class="cb"><input type="checkbox" aria-label="Lỗi 5"></td><td>5</td><td><b>Không dồn link 1 cục</b></td><td>Rải vào câu đúng khu vực / tỉnh; còn lại xuống cuối mục / cuối bài</td><td>Đoạn liệt kê nhiều link; nhiều box Xem thêm liền nhau giữa bài</td></tr>
 <tr><td class="cb"><input type="checkbox" aria-label="Lỗi 6"></td><td>6</td><td><b>Câu thêm vào ngắn</b></td><td>8–15 chữ, có nghĩa; câu dẫn box 3–8 chữ</td><td>Anchor đứng trơn; mở đầu câu bằng anchor; câu dẫn nhắc lại anchor</td></tr>
 <tr><td class="cb"><input type="checkbox" aria-label="Lỗi 7"></td><td>7</td><td><b>Trust đủ và đúng</b></td><td>Đủ mọi dòng "Đã gắn", anchor nguyên văn, tự trỏ bỏ, trùng theme dùng chung</td><td>"việc làm TPHCM" thay cho "tìm việc làm TPHCM"; sót dòng</td></tr>
@@ -461,6 +463,8 @@ tr.done td:nth-child(3){text-decoration:line-through}
 <tr><td class="cb"><input type="checkbox" aria-label="Lỗi 15"></td><td>15</td><td><b>Title × Tỉnh bài Location tỉnh</b></td><td>Chỉ nghề × tỉnh: <code>&lt;nghề&gt;-tai-&lt;tỉnh&gt;-kl{N}</code>, anchor "tuyển dụng &lt;chức danh&gt; tại &lt;tỉnh&gt;"; thiếu nghề đạt cổng thì để thiếu</td><td>Gắn ngành / kỹ năng × tỉnh (ngân hàng, xây dựng, kế toán, IT, tiếng Trung… + tỉnh) rồi tính là Title × Tỉnh</td></tr>
 <tr><td class="cb"><input type="checkbox" aria-label="Lỗi 16"></td><td>16</td><td><b>Anchor quận/huyện &amp; câu thêm vào</b></td><td>"việc làm &lt;quận&gt;", chọn keyword volume cao nhất cùng URL; chỉ kèm tỉnh khi trùng tên nơi khác (Tân Châu Tây Ninh); câu thêm có chủ ngữ, lý do rõ, không lặp một khuôn; trust đặt ở câu đúng ngữ cảnh</td><td>"việc làm Bến Lức Long An"; câu chở link khi hạng mục đã đủ; "tin … cũng trong tầm đi lại"; gom link trust vào đoạn khác chủ đề</td></tr>
 <tr><td class="cb"><input type="checkbox" aria-label="Lỗi 17"></td><td>17</td><td><b>Trust và theme đếm riêng</b></td><td>Mọi hạng mục mindmap (Tỉnh 5–6, Work mode, đoạn văn 11–15) chỉ đếm link theme; xem dòng THEME của báo cáo</td><td>Lấy link trust bù cho hạng mục theme; gỡ link theme vì "trust đã đủ"</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 18"></td><td>18</td><td><b>1 anchor 1 URL</b></td><td>Mỗi anchor chỉ trỏ 1 URL trong bài; chạy ra-soat.mjs trước khi báo cáo</td><td>Cùng chữ anchor gắn 2 URL khác nhau ở bảng và đoạn văn</td></tr>
+<tr><td class="cb"><input type="checkbox" aria-label="Lỗi 19"></td><td>19</td><td><b>Tỉnh và mục khu vực</b></td><td>Trust tỉnh lân cận / tỉnh lớn được tính vào hạng mục Tỉnh; anchor quận đặt đầu mục khu vực làm nhãn in đậm</td><td>Chèn tỉnh nhỏ cho đủ số; đếm link nghề × tỉnh vào Tỉnh; thêm câu chở link quận ở cuối mục</td></tr>
 </tbody></table></div>
 
 <!-- 7. TÀI LIỆU -->
